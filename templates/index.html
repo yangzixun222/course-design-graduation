@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工业设备预测性维护系统</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <div class="header-left">
+                <h1>工业设备预测性维护系统</h1>
+                <span class="subtitle">基于传感器数据的RUL智能预测平台</span>
+            </div>
+            <div class="header-right">
+                <span class="time" id="currentTime"></span>
+                <span class="status-badge online">系统运行中</span>
+            </div>
+        </header>
+
+        <!-- 统计卡片 -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon blue">⚙</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="totalEngines">0</div>
+                    <div class="stat-label">监控设备总数</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="normalCount">0</div>
+                    <div class="stat-label">正常运行</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">⚠</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="warningCount">0</div>
+                    <div class="stat-label">预警设备</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon red">!</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="urgentCount">0</div>
+                    <div class="stat-label">紧急维护</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 左侧：设备列表 -->
+            <div class="panel engine-panel">
+                <div class="panel-header">
+                    <h3>设备列表</h3>
+                    <button class="btn-refresh" onclick="loadDashboard()">刷新</button>
+                </div>
+                <div class="engine-list" id="engineList">
+                    <div class="loading">加载中...</div>
+                </div>
+            </div>
+
+            <!-- 右侧：详情区 -->
+            <div class="panel detail-panel">
+                <div class="panel-header">
+                    <h3 id="detailTitle">设备详情</h3>
+                    <button class="btn-predict" onclick="doPredict()" id="predictBtn">预测RUL</button>
+                </div>
+                <div class="detail-content" id="detailContent">
+                    <div class="empty-state">
+                        <p>请从左侧选择一台设备查看详情</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 图表区 -->
+        <div class="charts-row">
+            <div class="panel chart-panel">
+                <div class="panel-header"><h3>传感器趋势图</h3></div>
+                <div id="sensorChart" class="chart"></div>
+            </div>
+            <div class="panel chart-panel">
+                <div class="panel-header"><h3>RUL预测历史</h3></div>
+                <div id="rulChart" class="chart"></div>
+            </div>
+        </div>
+
+        <!-- 预测结果弹窗 -->
+        <div class="modal" id="predictModal" style="display:none;">
+            <div class="modal-content">
+                <h3>RUL预测结果</h3>
+                <div class="predict-result" id="predictResult"></div>
+                <button class="btn-close" onclick="closeModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
