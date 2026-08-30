@@ -1,0 +1,42 @@
+[
+    {
+        "stage": "阶段一：选题与方案设计",
+        "time": "2026-08-30",
+        "tool": "Doubao AI",
+        "user_prompt": "制造智能技术课程设计，需要选择一个工业制造场景的选题，要求用到至少3个课程章节技术，完成B/S架构可运行Demo",
+        "ai_response": "推荐选题：基于传感器数据的工业设备预测性维护系统。场景为涡轮发动机剩余使用寿命(RUL)预测，涉及时序数据分析、机器学习预测、Web可视化三项技术，使用NASA C-MAPSS公开数据集，架构为前端ECharts可视化+Flask后端+SQLite数据库+LSTM/随机森林算法模块。",
+        "usage_scenario": "确定课程设计选题与整体技术方案"
+    },
+    {
+        "stage": "阶段二：数据准备-数据集选型",
+        "time": "2026-08-30",
+        "tool": "Doubao AI",
+        "user_prompt": "数据准备阶段，需要准备制造场景的数据集，要求公开数据集链接有效，在data目录写说明，readme中同步说明",
+        "ai_response": "选用NASA C-MAPSS涡轮发动机退化数据集，这是预测性维护领域经典公开数据集。提供官方下载链接和Kaggle镜像链接，在data/dataset_info.md中详细说明数据集规模、字段含义、使用方法，同时在README.md中同步说明。仓库中放置500行样本数据用于演示预处理流程，完整数据集用户自行下载。",
+        "usage_scenario": "确定数据集来源并编写数据集说明文档"
+    },
+    {
+        "stage": "阶段二：数据准备-预处理代码编写",
+        "time": "2026-08-30",
+        "tool": "Doubao AI",
+        "user_prompt": "编写Python数据预处理程序，读取C-MAPSS空格分隔txt数据，计算RUL标签，数据清洗，特征标准化，划分训练验证测试集，输出到data/processed目录",
+        "ai_response": "生成src/data_preprocess.py，包含6个步骤：(1)读取原始数据添加26列列名；(2)按发动机最大周期计算RUL并裁剪上限125；(3)缺失值前向填充、去除常数列；(4)Z-score标准化24个特征列并保存scaler参数；(5)按发动机ID划分60%/20%/20%避免数据泄露；(6)输出train.csv/val.csv/test.csv和data_index.json索引文件。脚本可直接运行并打印每步统计信息。",
+        "usage_scenario": "生成数据预处理代码并执行得到处理后数据"
+    },
+    {
+        "stage": "阶段二：数据准备-项目结构搭建",
+        "time": "2026-08-30",
+        "tool": "Doubao AI",
+        "user_prompt": "在本地电脑直接生成完整项目结构，包括data/raw、data/processed、src、prompt、docs目录，初始化git仓库，编写完整README.md",
+        "ai_response": "在当前目录创建完整项目结构，初始化git仓库，生成所有必要文件：数据集说明、样本原始数据、预处理脚本、预处理输出文件、prompt记录、README.md。所有文件通过git提交留存过程档案，符合课程设计过程考核要求。",
+        "usage_scenario": "搭建项目整体目录结构并完成本阶段全部交付物"
+    },
+    {
+        "stage": "阶段二：数据准备-依赖安装",
+        "time": "2026-08-30",
+        "tool": "Doubao AI",
+        "user_prompt": "运行预处理脚本提示ModuleNotFoundError: No module named 'numpy'",
+        "ai_response": "执行pip install numpy pandas scikit-learn安装数据处理依赖库，同时修复代码中sep=\"\\s+\"的转义序列警告为原始字符串r\"\\s+\"，重新运行脚本成功生成所有预处理输出文件。",
+        "usage_scenario": "解决依赖缺失问题，确保预处理脚本正常运行"
+    }
+]

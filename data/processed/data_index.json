@@ -1,0 +1,73 @@
+{
+  "dataset": "NASA C-MAPSS FD001 (sample)",
+  "total_records": 500,
+  "total_engines": 10,
+  "features": [
+    "engine_id",
+    "cycle",
+    "op_setting_1",
+    "op_setting_2",
+    "op_setting_3",
+    "sensor_1",
+    "sensor_2",
+    "sensor_3",
+    "sensor_4",
+    "sensor_5",
+    "sensor_6",
+    "sensor_7",
+    "sensor_8",
+    "sensor_9",
+    "sensor_10",
+    "sensor_11",
+    "sensor_12",
+    "sensor_13",
+    "sensor_14",
+    "sensor_15",
+    "sensor_16",
+    "sensor_17",
+    "sensor_18",
+    "sensor_19",
+    "sensor_20",
+    "sensor_21",
+    "RUL"
+  ],
+  "target": "RUL",
+  "splits": {
+    "train": {
+      "records": 300,
+      "engines": [
+        8,
+        3,
+        10,
+        5,
+        4,
+        7
+      ],
+      "file": "train.csv"
+    },
+    "val": {
+      "records": 100,
+      "engines": [
+        9,
+        6
+      ],
+      "file": "val.csv"
+    },
+    "test": {
+      "records": 100,
+      "engines": [
+        2,
+        1
+      ],
+      "file": "test.csv"
+    }
+  },
+  "preprocessing_steps": [
+    "读取原始空格分隔数据并添加列名",
+    "计算剩余使用寿命(RUL)标签，上限裁剪至125",
+    "缺失值前向填充，去除常数列传感器",
+    "Z-score标准化所有特征列",
+    "按发动机ID划分训练/验证/测试集(60%/20%/20%)"
+  ],
+  "rul_clip": 125
+}
